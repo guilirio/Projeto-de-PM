@@ -1,0 +1,36 @@
+{
+  "python": "3.12.14",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "processador": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+  "instancias_reais": 34,
+  "fracao_perturbacao": 0.1,
+  "casos_piloto": [
+    "FRONTEIRA_100_1",
+    "BFS_050_3",
+    "BFS_200_1",
+    "FRONTEIRA_400_1",
+    "BFS_800_1",
+    "BFS_1600_1"
+  ],
+  "justificativa_amostra": "Uma instância pequena já no ótimo, o caso de validação da ILS, dois casos principais interrompidos no solver e um caso de cada tamanho exploratório.",
+  "orcamentos_testados": [
+    100,
+    300,
+    500
+  ],
+  "sementes_piloto": [
+    101,
+    102,
+    103
+  ],
+  "sementes_bateria": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "criterio": "Escolher o orçamento com menor soma de cores nas 18 combinações de instância e semente. Em caso de empate, escolher o menor número de iterações.",
+  "tempo_total_s": "Inclui DSATUR, busca local inicial e ILS. Exclui leitura e validação.",
+  "referencia_exata": "Ótimos certificados e limites da reexecução da fase 2."
+}

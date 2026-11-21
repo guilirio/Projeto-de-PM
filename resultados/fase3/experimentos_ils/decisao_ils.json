@@ -1,0 +1,24 @@
+{
+  "escolhido": {
+    "iteracoes": 500,
+    "soma_cores": 130,
+    "mediana_tempo_s": 0.12902299999950628
+  },
+  "placar": [
+    {
+      "iteracoes": 100,
+      "soma_cores": 132,
+      "mediana_tempo_s": 0.027000800000678282
+    },
+    {
+      "iteracoes": 300,
+      "soma_cores": 131,
+      "mediana_tempo_s": 0.07697445000121661
+    },
+    {
+      "iteracoes": 500,
+      "soma_cores": 130,
+      "mediana_tempo_s": 0.12902299999950628
+    }
+  ]
+}
