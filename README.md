@@ -24,6 +24,7 @@ Semestre letivo 2026/2
 10. [Limitações](#10-limitações)
 11. [Próximas etapas](#11-próximas-etapas)
 12. [Referências](#12-referências)
+13. [Resultados da Fase 3](#13-resultados-da-fase-3)
 
 ---
 
@@ -44,7 +45,7 @@ O trabalho percorre o ciclo completo da Programação Matemática: coleta de dad
 | 0 | Proposta (problema e fonte de dados) | até 28/08 | Concluída |
 | 1 | Análise exploratória dos dados | até 09/10 | Concluída |
 | 2 | Modelagem matemática (PLI) e testes em solver | até 30/10 | Concluída |
-| 3 | Métodos heurísticos e comparação com o exato | até 17/11 | Em andamento |
+| 3 | Métodos heurísticos e comparação com o exato | 22/11 às 23h55, por e-mail | Concluída |
 | 4 | Validação exata e análise de incertezas (entrega final) | até 04/12 | Pendente |
 | 5 | Apresentação oral | 10/12 e 11/12 | Pendente |
 
@@ -135,50 +136,44 @@ Um triângulo (n = 3, m = 3, K = 3; 12 variáveis e 23 restrições) é usado ap
 | Sistema | Windows 11 |
 | Processador | AMD Ryzen 5 3600 |
 
-Instalação sugerida:
+Instale as dependências do projeto com Python 3.12:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate        # Linux/macOS
-# .venv\Scripts\activate         # Windows
-
-pip install pulp==4.2.0 cbcbox==2.929
+python -m pip install -r requirements.txt
 ```
-
-> Ajuste a lista de dependências conforme o `requirements.txt` do seu repositório.
 
 ## 7. Estrutura do repositório
 
-> Estrutura sugerida. Adapte os nomes às pastas e scripts reais do projeto.
-
-```
-.
-├── README.md
-├── requirements.txt
-├── data/
-│   ├── raw/                  # musae_git_edges.csv, musae_git_target.csv, musae_git_features.json
-│   └── instancias/           # subgrafos gerados (JSON) e hashes de conferência
-├── src/
-│   ├── analise_exploratoria  # Fase 1
-│   ├── geracao_instancias    # BFS e fronteira (Fase 2)
-│   ├── modelo_pli            # Formulação PuLP (Fase 2)
-│   └── heuristicas           # Fase 3
-├── resultados/
-│   ├── piloto/               # execuções de 30/60/120 s com logs
-│   ├── principal/            # resumo.csv e resultado.json por instância
-│   └── exploratorio/
-└── relatorio/                # Relatório consolidado (Fases 0 a 4)
-```
+- `instancias/` contém os 34 subgrafos em JSON, além do triângulo didático.
+- `coloracao.py` resolve uma instância por PLI e `executar_lote.py` roda uma pasta sequencialmente.
+- `construtivas.py`, `busca_local.py` e `ils.py` implementam os métodos da fase 3.
+- `executar_experimentos_ils.py` repete o piloto e a bateria da ILS.
+- `resultados/fase3/` reúne as medições, o protocolo experimental e a comparação por instância.
+- [Relatório consolidado](documents/Projeto-de-PM-Relat%C3%B3rio.pdf) contém as fases 0 a 3. A fase 3 começa na página numerada **12** e tem marcador próprio no PDF.
 
 ## 8. Como reproduzir
 
-1. Baixe o dataset **MUSAE GitHub Social Network** no SNAP e coloque os três arquivos em `data/raw/`.
-2. Execute a análise exploratória para validar os arquivos (duplicatas, laços, IDs, isolados, componentes).
-3. Gere os 34 subgrafos com as sementes descritas na [seção 5](#5-construção-das-instâncias). A geração é determinística para o ambiente documentado; os hashes dos arquivos permitem conferir as entradas.
-4. Resolva cada instância com o modelo PLI, com limite de tempo de **30 s** por instância.
-5. Consulte `resumo.csv` e `resultado.json` de cada instância para tempos e resultados.
+Use os JSONs versionados em `instancias/`. Cada execução do solver gera `modelo.lp`, `solver.log` e `resultado.json`. O lote também gera `resumo.csv`.
 
-**Verificação de cada solução retornada:** integralidade (tolerância de 10⁻⁵), atribuição única, ativação das cores, ausência de conflitos em todas as arestas, ordem de `y` e consistência do objetivo. Um ótimo só é declarado com término `Optimal` e solução validada.
+```bash
+python executar_lote.py instancias --tempo 30 --saida minhas_execucoes/fase2/resultados
+```
+
+O caminho acima cria uma nova referência exata. Para reproduzir a análise publicada nesta fase, use os arquivos brutos da reexecução usada no relatório quando estiverem disponíveis e confira os hashes das entradas. O [CSV de comparação](resultados/fase3/comparacao_metodos.csv) preserva os status, limites, hashes e tempos da referência usada.
+
+Os scripts de avaliação das construtivas e da busca local esperam a pasta `entrada/instancias/` e os resultados em `resultados/` dentro da pasta passada como argumento. Para avaliar os métodos com uma nova referência, copie `instancias/` para `minhas_execucoes/fase2/entrada/instancias/` e rode:
+
+```bash
+python construtivas.py minhas_execucoes/fase2 --saida minhas_execucoes/fase3
+python busca_local.py minhas_execucoes/fase2 --saida minhas_execucoes/fase3
+python executar_experimentos_ils.py minhas_execucoes/fase2 --resultados-anteriores minhas_execucoes/fase3 --saida minhas_execucoes/fase3/experimentos_ils
+```
+
+Para executar somente a ILS em uma instância:
+
+```bash
+python ils.py instancias/BFS_050_3.json --iteracoes 500 --fracao 0.10 --semente 1
+```
 
 ## 9. Resultados da Fase 2
 
@@ -214,24 +209,42 @@ Principais observações:
 - Nas instâncias resolvidas ao ótimo com UB = K, a PLI fornece a certificação que a gulosa sozinha não oferece.
 - As 4 instâncias exploratórias (n = 800 e 1.600) terminaram por limite de tempo sem solução inteira.
 
-Os resultados completos por instância (n, m, K, número de variáveis e restrições, UB, LB, gap, término e tempo) estão nas tabelas do relatório e em `resumo.csv`.
+As tabelas da fase 2 registram a bateria originalmente entregue. Para a fase 3 foi feita uma nova execução com o mesmo limite solicitado de 30 s, que certificou 25 ótimos, devolveu uma solução inteira sem prova de ótimo e encerrou oito casos sem solução inteira. O resumo da fase 3 identifica a execução usada na comparação.
 
 ## 10. Limitações
 
 - A seleção de subgrafos é local, usa uma única rede e admite sobreposição de vértices: as 34 instâncias **não** são observações independentes nem amostras uniformes.
 - Houve uma execução por instância e orçamento; não foram feitas repetições para estimar a variabilidade temporal.
 - Os resultados **não** sustentam generalização para outras redes, comparação entre solvers ou afirmação de impossibilidade de resolver a rede completa.
-- A avaliação é exata por subgrafo: o número cromático da rede completa não é determinado.
+- A formulação é exata para cada subgrafo. A certificação do ótimo depende do término da execução, e o número cromático da rede completa não foi determinado.
 - Os tempos medidos (chamada Python, executável CBC) e o limite solicitado são grandezas diferentes. O backend pode ultrapassar o limite antes de verificar a parada.
 - O tempo do piloto foi guiado por testes preliminares e reutiliza casos da bateria; não é validação independente.
 
 ## 11. Próximas etapas
 
-- **Fase 3:** heurísticas construtivas (coloração sequencial por grau e por saturação) e busca local/metaheurística, avaliadas nos subgrafos e no grafo completo.
-- **Fase 4:** análise experimental completa, comparação heurística × exato e discussão de como a metodologia se adapta às incertezas do problema.
+- **Fase 4:** ampliar a comparação experimental da fase 3 e discutir como a metodologia se adapta às incertezas do problema.
 - **Entrega final:** relatório consolidado e gráfico obrigatório de **qualidade da solução × tempo** (heurística × exato).
 
 ## 12. Referências
 
 - Stanford Large Network Dataset Collection (SNAP): *MUSAE GitHub Social Network*.
 - Enunciado do Trabalho Prático, GCC118 – Programação Matemática, UFLA, 2026/2.
+
+## 13. Resultados da Fase 3
+
+A fase 3 compara gulosa por grau, DSATUR, DSATUR com busca local por eliminação de classes e Busca Local Iterada (ILS). O piloto selecionou **500 iterações**, com perturbação em **10% dos vértices**. A bateria final usou cinco sementes por subgrafo e validou as 170 colorações.
+
+| Método | Ótimos atingidos entre os 25 certificados na reexecução |
+|---|---:|
+| Gulosa por grau | 21 |
+| DSATUR | 24 |
+| DSATUR com busca local | 24 |
+| ILS, mediana das cinco sementes | 24 |
+| ILS, melhor das cinco sementes | 25 |
+
+Em `BFS_050_3`, a ILS reduziu de sete para seis cores em duas sementes e igualou o ótimo. Nos outros 33 subgrafos, a qualidade da busca local se manteve em todas as sementes.
+
+- [Comparação por instância, incluindo a PLI](resultados/fase3/comparacao_metodos.csv)
+- [Protocolo e decisão do piloto](resultados/fase3/experimentos_ils/decisao_ils.json)
+- [Resumo das cinco sementes](resultados/fase3/experimentos_ils/ils_resumo.csv)
+- [Colorações validadas por execução](resultados/fase3/experimentos_ils/ils_coloracoes.jsonl)
