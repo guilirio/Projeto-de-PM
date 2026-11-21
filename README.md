@@ -159,7 +159,18 @@ Use os JSONs versionados em `instancias/`. Cada execução do solver gera `model
 python executar_lote.py instancias --tempo 30 --saida minhas_execucoes/fase2/resultados
 ```
 
-O caminho acima cria uma nova referência exata. Para reproduzir a análise publicada nesta fase, use os arquivos brutos da reexecução usada no relatório quando estiverem disponíveis e confira os hashes das entradas. O [CSV de comparação](resultados/fase3/comparacao_metodos.csv) preserva os status, limites, hashes e tempos da referência usada.
+A execução acima cria uma nova referência exata. Para conferir os resultados publicados, baixe o [pacote da reexecução de 20/11/2026](resultados/fase2/PM_Fase2_Reexecucao_2026-11-20.zip). Ele inclui as entradas usadas, os modelos LP, os logs do CBC e os resultados por instância. O [CSV de comparação](resultados/fase3/comparacao_metodos.csv) identifica a referência de cada linha.
+
+Para repetir as heurísticas com essa referência, execute na raiz do projeto:
+
+```bash
+python -m zipfile -e resultados/fase2/PM_Fase2_Reexecucao_2026-11-20.zip minhas_execucoes
+python construtivas.py minhas_execucoes/PM_Fase2_Reexecucao_2026-11-20 --saida minhas_execucoes/historico
+python busca_local.py minhas_execucoes/PM_Fase2_Reexecucao_2026-11-20 --saida minhas_execucoes/historico
+python executar_experimentos_ils.py minhas_execucoes/PM_Fase2_Reexecucao_2026-11-20 --instancias minhas_execucoes/PM_Fase2_Reexecucao_2026-11-20/entrada/instancias --resultados-anteriores minhas_execucoes/historico --saida minhas_execucoes/historico/experimentos_ils
+```
+
+Os hashes SHA-256 publicados identificam os bytes dos JSONs usados no Windows, com quebras de linha CRLF. O Git armazena esses JSONs com LF. As duas representações descrevem os mesmos grafos. Use as entradas extraídas do ZIP para conferir os hashes históricos.
 
 Os scripts de avaliação das construtivas e da busca local esperam a pasta `entrada/instancias/` e os resultados em `resultados/` dentro da pasta passada como argumento. Para avaliar os métodos com uma nova referência, copie `instancias/` para `minhas_execucoes/fase2/entrada/instancias/` e rode:
 
@@ -227,7 +238,9 @@ As tabelas da fase 2 registram a bateria originalmente entregue. Para a fase 3 f
 
 ## 12. Referências
 
-- Stanford Large Network Dataset Collection (SNAP): *MUSAE GitHub Social Network*.
+- Rozemberczki, B.; Allen, C.; Sarkar, R. *Multi-scale Attributed Node Embedding* (2019). [Artigo](https://arxiv.org/abs/1909.13021) · [Base GitHub Social Network no SNAP](https://snap.stanford.edu/data/github-social.html)
+- Brélaz, D. *New methods to color the vertices of a graph* (1979). [Artigo sobre DSATUR](https://doi.org/10.1145/359094.359101)
+- Lourenço, H. R.; Martin, O. C.; Stützle, T. *Iterated Local Search* (2001). [Artigo sobre ILS](https://arxiv.org/abs/math/0102188)
 - Enunciado do Trabalho Prático, GCC118 – Programação Matemática, UFLA, 2026/2.
 
 ## 13. Resultados da Fase 3
@@ -242,7 +255,7 @@ A fase 3 compara gulosa por grau, DSATUR, DSATUR com busca local por eliminaçã
 | ILS, mediana das cinco sementes | 24 |
 | ILS, melhor das cinco sementes | 25 |
 
-Em `BFS_050_3`, a ILS reduziu de sete para seis cores em duas sementes e igualou o ótimo. Nos outros 33 subgrafos, a qualidade da busca local se manteve em todas as sementes.
+Em `BFS_050_3`, a ILS reduziu de sete para seis cores em duas sementes e igualou o ótimo. A gulosa por grau já atingia seis cores nesse caso. Nos 34 subgrafos, a melhor das duas construtivas igualou em número de cores a melhor das cinco execuções da ILS. Toda a redução observada ao ampliar o orçamento do piloto também ocorreu em `BFS_050_3`. A fase 3 priorizou os subgrafos para comparar as heurísticas e a PLI nas mesmas entradas.
 
 - [Comparação por instância, incluindo a PLI](resultados/fase3/comparacao_metodos.csv)
 - [Protocolo e decisão do piloto](resultados/fase3/experimentos_ils/decisao_ils.json)
