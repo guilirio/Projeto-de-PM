@@ -1,0 +1,20 @@
+{
+  "python": "3.12.16",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "processador": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+  "sha256_protocolo": "ac428fb5afad7d79fcabb30da58892d5df6ab77ec75031d04ec83fe031d55e16",
+  "escolhida": {
+    "iteracoes": 500,
+    "fracao": 0.2
+  },
+  "historica": {
+    "iteracoes": 500,
+    "fracao": 0.1
+  },
+  "criterios": [
+    "soma_cores",
+    "mediana_tempo_total_s",
+    "iteracoes",
+    "fracao"
+  ]
+}
