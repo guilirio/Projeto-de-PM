@@ -25,6 +25,7 @@ Semestre letivo 2026/2
 11. [Próximas etapas](#11-próximas-etapas)
 12. [Referências](#12-referências)
 13. [Resultados da Fase 3](#13-resultados-da-fase-3)
+14. [Resultados e reprodução da Fase 4](#14-resultados-e-reprodução-da-fase-4)
 
 ---
 
@@ -46,7 +47,7 @@ O trabalho percorre o ciclo completo da Programação Matemática: coleta de dad
 | 1 | Análise exploratória dos dados | até 09/10 | Concluída |
 | 2 | Modelagem matemática (PLI) e testes em solver | até 30/10 | Concluída |
 | 3 | Métodos heurísticos e comparação com o exato | 22/11 às 23h55, por e-mail | Concluída |
-| 4 | Validação exata e análise de incertezas (entrega final) | até 04/12 | Pendente |
+| 4 | Validação exata e análise de incertezas (entrega final) | até 04/12 | Relatório consolidado |
 | 5 | Apresentação oral | 10/12 e 11/12 | Pendente |
 
 ## 3. Base de dados
@@ -129,12 +130,13 @@ Um triângulo (n = 3, m = 3, K = 3; 12 variáveis e 23 restrições) é usado ap
 
 | Item | Versão / detalhe |
 |------|------------------|
-| Python | 3.12.14 |
+| Python | 3.12.14 nas fases 2 e 3, 3.12.16 na fase 4 |
 | PuLP | 4.2.0 |
 | Solver | COIN_CMD / CBC (selecionado automaticamente pelo PuLP) |
 | Pacote CBC | `cbcbox` 2.929 (executável CBC Devel, compilado em 23/03/2026) |
 | Sistema | Windows 11 |
 | Processador | AMD Ryzen 5 3600 |
+| Memória física | 31,89 GiB reportados pelo Windows na fase 4 |
 
 Instale as dependências do projeto com Python 3.12:
 
@@ -149,7 +151,8 @@ python -m pip install -r requirements.txt
 - `construtivas.py`, `busca_local.py` e `ils.py` implementam os métodos da fase 3.
 - `executar_experimentos_ils.py` repete o piloto e a bateria da ILS.
 - `resultados/fase3/` reúne as medições, o protocolo experimental e a comparação por instância.
-- [Relatório consolidado](documents/Projeto-de-PM-Relat%C3%B3rio.pdf) contém as fases 0 a 3. A fase 3 começa na página numerada **12** e tem marcador próprio no PDF.
+- `documents/fase4/` reúne o protocolo e a análise da fase 4. Os dados e as evidências estão em `resultados/fase4/`.
+- [Relatório consolidado](documents/Projeto-de-PM-Relat%C3%B3rio.pdf) contém as fases 0 a 4. A fase 4 começa na página numerada **17** e as Referências estão na **22**.
 
 ## 8. Como reproduzir
 
@@ -233,8 +236,7 @@ As tabelas da fase 2 registram a bateria originalmente entregue. Para a fase 3 f
 
 ## 11. Próximas etapas
 
-- **Fase 4:** ampliar a comparação experimental da fase 3 e discutir como a metodologia se adapta às incertezas do problema.
-- **Entrega final:** relatório consolidado e gráfico obrigatório de **qualidade da solução × tempo** (heurística × exato).
+- **Fase 5:** apresentação oral de 10 a 15 minutos da modelagem e dos resultados.
 
 ## 12. Referências
 
@@ -261,3 +263,25 @@ Em `BFS_050_3`, a ILS reduziu de sete para seis cores em duas sementes e igualou
 - [Protocolo e decisão do piloto](resultados/fase3/experimentos_ils/decisao_ils.json)
 - [Resumo das cinco sementes](resultados/fase3/experimentos_ils/ils_resumo.csv)
 - [Colorações validadas por execução](resultados/fase3/experimentos_ils/ils_coloracoes.jsonl)
+
+## 14. Resultados e reprodução da Fase 4
+
+- **Calibração da ILS.** O piloto escolheu 500 iterações e perturbação de 20%. Nos 22 subgrafos reservados, a ILS igualou o número de cores da melhor das construtivas e do DSATUR com busca local. [Protocolo](documents/fase4/protocolo.md) · [Calibração e avaliação](documents/fase4/calibracao_ils.md) · [Pseudocódigos](documents/fase4/algoritmos.md)
+- **Rede completa.** Gulosa por grau, DSATUR, busca local e ILS obtiveram colorações próprias com 25 cores nos 37.700 vértices e 289.003 arestas. A gulosa por grau obteve essa cota no menor tempo da bateria. [Rede completa](documents/fase4/rede_completa.md)
+- **Incerteza e validação exata.** Nos 144 cenários, o reparo foi mais rápido em todos os casos. Entre os 24 grafos com ótimo certificado pela PLI, o DSATUR do zero atingiu 24 ótimos e o reparo atingiu 16. [Cenários de incerteza](documents/fase4/incerteza.md) · [Validação exata e tempos por instância](documents/fase4/validacao_exata.md)
+
+Na raiz do projeto, com as dependências da seção 6 instaladas, execute no PowerShell:
+
+```powershell
+python -m zipfile -e resultados/fase2/PM_Fase2_Reexecucao_2026-11-20.zip minhas_execucoes
+python executar_ils_fase4.py minhas_execucoes/PM_Fase2_Reexecucao_2026-11-20 --saida minhas_execucoes/ils_fase4
+
+curl.exe -fL -o minhas_execucoes/git_web_ml.zip https://snap.stanford.edu/data/git_web_ml.zip
+python executar_rede_completa.py minhas_execucoes/git_web_ml.zip --saida minhas_execucoes/rede_completa
+
+python executar_incerteza.py --instancias minhas_execucoes/PM_Fase2_Reexecucao_2026-11-20/entrada/instancias --saida minhas_execucoes/incerteza
+$env:CBCBOX_BUILD = 'generic'
+python executar_pli_cenarios.py --instancias minhas_execucoes/PM_Fase2_Reexecucao_2026-11-20/entrada/instancias --cenarios minhas_execucoes/incerteza/cenarios.jsonl --saida minhas_execucoes/validacao_exata
+```
+
+Use uma pasta de saída nova para reexecutar cada etapa. A validação exata usa os mesmos cenários que a comparação heurística. Os tempos medidos em outra máquina podem alterar a decisão entre configurações empatadas em número de cores.
