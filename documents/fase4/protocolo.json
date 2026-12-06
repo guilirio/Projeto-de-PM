@@ -1,0 +1,378 @@
+{
+  "versao": 1,
+  "instancias": [
+    {
+      "id": "BFS_025_1",
+      "metodo": "BFS",
+      "vertices": 25,
+      "arestas": 53,
+      "semente_extracao": 10101,
+      "grupo": "calibracao"
+    },
+    {
+      "id": "BFS_025_2",
+      "metodo": "BFS",
+      "vertices": 25,
+      "arestas": 77,
+      "semente_extracao": 10102,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "BFS_025_3",
+      "metodo": "BFS",
+      "vertices": 25,
+      "arestas": 30,
+      "semente_extracao": 10103,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "BFS_050_1",
+      "metodo": "BFS",
+      "vertices": 50,
+      "arestas": 191,
+      "semente_extracao": 10201,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "BFS_050_2",
+      "metodo": "BFS",
+      "vertices": 50,
+      "arestas": 54,
+      "semente_extracao": 10202,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "BFS_050_3",
+      "metodo": "BFS",
+      "vertices": 50,
+      "arestas": 175,
+      "semente_extracao": 10203,
+      "grupo": "calibracao"
+    },
+    {
+      "id": "BFS_100_1",
+      "metodo": "BFS",
+      "vertices": 100,
+      "arestas": 496,
+      "semente_extracao": 10301,
+      "grupo": "calibracao"
+    },
+    {
+      "id": "BFS_100_2",
+      "metodo": "BFS",
+      "vertices": 100,
+      "arestas": 279,
+      "semente_extracao": 10302,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "BFS_100_3",
+      "metodo": "BFS",
+      "vertices": 100,
+      "arestas": 267,
+      "semente_extracao": 10303,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "BFS_1600_1",
+      "metodo": "BFS",
+      "vertices": 1600,
+      "arestas": 11015,
+      "semente_extracao": 31601,
+      "grupo": "calibracao"
+    },
+    {
+      "id": "BFS_1600_2",
+      "metodo": "BFS",
+      "vertices": 1600,
+      "arestas": 8533,
+      "semente_extracao": 31602,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "BFS_200_1",
+      "metodo": "BFS",
+      "vertices": 200,
+      "arestas": 1313,
+      "semente_extracao": 10401,
+      "grupo": "calibracao"
+    },
+    {
+      "id": "BFS_200_2",
+      "metodo": "BFS",
+      "vertices": 200,
+      "arestas": 705,
+      "semente_extracao": 10402,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "BFS_200_3",
+      "metodo": "BFS",
+      "vertices": 200,
+      "arestas": 274,
+      "semente_extracao": 10403,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "BFS_400_1",
+      "metodo": "BFS",
+      "vertices": 400,
+      "arestas": 2556,
+      "semente_extracao": 10501,
+      "grupo": "calibracao"
+    },
+    {
+      "id": "BFS_400_2",
+      "metodo": "BFS",
+      "vertices": 400,
+      "arestas": 1626,
+      "semente_extracao": 10502,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "BFS_400_3",
+      "metodo": "BFS",
+      "vertices": 400,
+      "arestas": 2405,
+      "semente_extracao": 10503,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "BFS_800_1",
+      "metodo": "BFS",
+      "vertices": 800,
+      "arestas": 3889,
+      "semente_extracao": 30801,
+      "grupo": "calibracao"
+    },
+    {
+      "id": "BFS_800_2",
+      "metodo": "BFS",
+      "vertices": 800,
+      "arestas": 3350,
+      "semente_extracao": 30802,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "FRONTEIRA_025_1",
+      "metodo": "FRONTEIRA",
+      "vertices": 25,
+      "arestas": 26,
+      "semente_extracao": 20101,
+      "grupo": "calibracao"
+    },
+    {
+      "id": "FRONTEIRA_025_2",
+      "metodo": "FRONTEIRA",
+      "vertices": 25,
+      "arestas": 25,
+      "semente_extracao": 20102,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "FRONTEIRA_025_3",
+      "metodo": "FRONTEIRA",
+      "vertices": 25,
+      "arestas": 30,
+      "semente_extracao": 20103,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "FRONTEIRA_050_1",
+      "metodo": "FRONTEIRA",
+      "vertices": 50,
+      "arestas": 63,
+      "semente_extracao": 20201,
+      "grupo": "calibracao"
+    },
+    {
+      "id": "FRONTEIRA_050_2",
+      "metodo": "FRONTEIRA",
+      "vertices": 50,
+      "arestas": 58,
+      "semente_extracao": 20202,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "FRONTEIRA_050_3",
+      "metodo": "FRONTEIRA",
+      "vertices": 50,
+      "arestas": 83,
+      "semente_extracao": 20203,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "FRONTEIRA_100_1",
+      "metodo": "FRONTEIRA",
+      "vertices": 100,
+      "arestas": 130,
+      "semente_extracao": 20301,
+      "grupo": "calibracao"
+    },
+    {
+      "id": "FRONTEIRA_100_2",
+      "metodo": "FRONTEIRA",
+      "vertices": 100,
+      "arestas": 132,
+      "semente_extracao": 20302,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "FRONTEIRA_100_3",
+      "metodo": "FRONTEIRA",
+      "vertices": 100,
+      "arestas": 124,
+      "semente_extracao": 20303,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "FRONTEIRA_200_1",
+      "metodo": "FRONTEIRA",
+      "vertices": 200,
+      "arestas": 278,
+      "semente_extracao": 20401,
+      "grupo": "calibracao"
+    },
+    {
+      "id": "FRONTEIRA_200_2",
+      "metodo": "FRONTEIRA",
+      "vertices": 200,
+      "arestas": 357,
+      "semente_extracao": 20402,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "FRONTEIRA_200_3",
+      "metodo": "FRONTEIRA",
+      "vertices": 200,
+      "arestas": 296,
+      "semente_extracao": 20403,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "FRONTEIRA_400_1",
+      "metodo": "FRONTEIRA",
+      "vertices": 400,
+      "arestas": 593,
+      "semente_extracao": 20501,
+      "grupo": "calibracao"
+    },
+    {
+      "id": "FRONTEIRA_400_2",
+      "metodo": "FRONTEIRA",
+      "vertices": 400,
+      "arestas": 541,
+      "semente_extracao": 20502,
+      "grupo": "avaliacao"
+    },
+    {
+      "id": "FRONTEIRA_400_3",
+      "metodo": "FRONTEIRA",
+      "vertices": 400,
+      "arestas": 518,
+      "semente_extracao": 20503,
+      "grupo": "avaliacao"
+    }
+  ],
+  "ils": {
+    "caso_conhecido": "BFS_050_3",
+    "sementes_calibracao": [
+      101,
+      102,
+      103
+    ],
+    "sementes_avaliacao": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "configuracoes": [
+      {
+        "iteracoes": 500,
+        "fracao": 0.05
+      },
+      {
+        "iteracoes": 500,
+        "fracao": 0.1
+      },
+      {
+        "iteracoes": 500,
+        "fracao": 0.2
+      },
+      {
+        "iteracoes": 1000,
+        "fracao": 0.05
+      },
+      {
+        "iteracoes": 1000,
+        "fracao": 0.1
+      },
+      {
+        "iteracoes": 1000,
+        "fracao": 0.2
+      },
+      {
+        "iteracoes": 2000,
+        "fracao": 0.05
+      },
+      {
+        "iteracoes": 2000,
+        "fracao": 0.1
+      },
+      {
+        "iteracoes": 2000,
+        "fracao": 0.2
+      }
+    ],
+    "historica": {
+      "iteracoes": 500,
+      "fracao": 0.1
+    },
+    "criterios_ordem_crescente": [
+      "soma_cores",
+      "mediana_tempo_total_s",
+      "iteracoes",
+      "fracao"
+    ]
+  },
+  "incerteza": {
+    "instancias": [
+      "BFS_025_2",
+      "FRONTEIRA_025_2",
+      "BFS_050_2",
+      "FRONTEIRA_050_2",
+      "BFS_200_2",
+      "FRONTEIRA_200_2",
+      "BFS_800_2",
+      "BFS_1600_2"
+    ],
+    "operacoes": [
+      "adicao",
+      "remocao"
+    ],
+    "percentuais_do_total_de_arestas": [
+      5,
+      10,
+      20
+    ],
+    "sementes": [
+      301,
+      302,
+      303
+    ],
+    "pli": {
+      "instancias": [
+        "BFS_025_2",
+        "FRONTEIRA_025_2",
+        "BFS_050_2",
+        "FRONTEIRA_050_2"
+      ],
+      "sementes": [
+        301
+      ],
+      "limite_s": 30
+    }
+  }
+}
