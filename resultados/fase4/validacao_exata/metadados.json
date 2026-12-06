@@ -1,0 +1,8 @@
+{
+  "python": "3.12.16",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "processador": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+  "limite_pli_s": 30,
+  "sha256_protocolo_lf": "ac428fb5afad7d79fcabb30da58892d5df6ab77ec75031d04ec83fe031d55e16",
+  "sha256_cenarios_lf": "a034324033fe70ab8c46b74f968a371200d9381929450951655bb33a57d95a89"
+}
