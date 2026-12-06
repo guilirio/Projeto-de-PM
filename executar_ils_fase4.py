@@ -20,6 +20,7 @@ def ler_json(caminho):
     return json.loads(caminho.read_bytes())
 
 
+# A referência exata só é comparável se a identidade da instância for preservada.
 def carregar_instancia(reexecucao, ficha):
     nome = ficha["id"]
     caminho = reexecucao / "entrada" / "instancias" / f"{nome}.json"
@@ -88,6 +89,7 @@ def executar(nome, dados, configuracao, semente, grupo, coloracoes):
     return linha
 
 
+# As configurações usam as mesmas combinações de subgrafo e semente no piloto.
 def calibrar(pasta, fichas, dados, grade, coloracoes):
     pares = list(product(fichas, grade["sementes_calibracao"]))
     piloto = []
@@ -112,6 +114,7 @@ def calibrar(pasta, fichas, dados, grade, coloracoes):
     return {c: placar[0][c] for c in grade["historica"]}
 
 
+# Os subgrafos reservados medem a escolha feita pelo piloto sem voltar a calibrar.
 def avaliar(pasta, fichas, dados, grade, escolhida, coloracoes):
     configuracoes = [("escolhida", escolhida), ("historica", grade["historica"])]
     if escolhida == grade["historica"]:

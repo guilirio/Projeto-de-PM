@@ -32,6 +32,7 @@ def cenarios_planejados(caminho, plano):
     return selecionados
 
 
+# Recrie o grafo a partir da entrada e das arestas alteradas usadas pelas heurísticas.
 def reconstruir(registro, entradas):
     nome = registro["instancia"]
     cenario = "{instancia}_{operacao}_{percentual:02d}_{semente}".format_map(registro)
@@ -93,6 +94,7 @@ def executar(registro, entradas, evidencias, solver, limite):
     if r["solucao_validada"]:
         cores = {int(v): c for v, c in r["coloracao"].items()}
         validar(vertices, arestas, r["cores_utilizadas"], cores)
+    # O limite de uma execução interrompida pode ser útil sem certificar o ótimo.
     otimo = ub if r["otimo_comprovado"] else None
     if otimo is not None and (r["status"] != "Optimal" or r["cores_utilizadas"] != otimo or lb != otimo):
         raise ValueError(f"Certificação inconsistente em {nome}.")

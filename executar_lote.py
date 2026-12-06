@@ -14,6 +14,7 @@ a = p.parse_args()
 a.saida.mkdir(parents=True, exist_ok=True)
 programa = Path(__file__).with_name("coloracao.py")
 linhas = []
+# Começar pelos grafos menores permite colher resultados rápidos no início do lote.
 arquivos = sorted(
     a.pasta.glob("*.json"),
     key=lambda caminho: (
@@ -31,6 +32,7 @@ for arquivo in arquivos:
     r = json.loads((destino / "resultado.json").read_text(encoding="utf-8"))
     linha = {"id": arquivo.stem, **{k:v for k,v in r.items() if k not in ("coloracao", "coloracao_gulosa", "instancia")}}
     linhas.append(linha)
+    # Atualize o CSV após cada caso para conservar o resumo dos casos concluídos.
     with (a.saida / "resumo.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=list(linha)); w.writeheader(); w.writerows(linhas)
     print(f"{arquivo.stem}: {r['status']}; UB={r['objetivo_UB']}; "

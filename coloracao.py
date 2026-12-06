@@ -152,6 +152,7 @@ def main():
 
     vertices, arestas = ler_instancia(args.instancia)
     inicio = perf_counter()
+    # Uma coloração viável dá um teto seguro para a paleta do modelo exato.
     K, coloracao_gulosa = limite_guloso(vertices, arestas)
     assert all(coloracao_gulosa[u] != coloracao_gulosa[v] for u, v in arestas)
     modelo, x, y = construir_modelo(vertices, arestas, K)
@@ -176,6 +177,7 @@ def main():
         if not math.isclose(objetivo, stats.objective, abs_tol=1e-5):
             raise RuntimeError("Objetivo inconsistente com as variaveis y.")
 
+    # Só certificamos ótimo quando o solver conclui a prova e há solução validada.
     otimo = stats.status == pl.LpSolveStatus.Optimal and coloracao is not None
     # Nem todo backend fornece LB pela interface. null significa nao informado.
     LB = stats.best_bound

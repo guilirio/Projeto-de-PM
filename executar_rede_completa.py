@@ -25,6 +25,7 @@ MARGEM = 1.25
 SEMENTES = (1, 2, 3)
 
 
+# O arquivo de alvos define o conjunto de vértices, inclusive os isolados.
 def ler_rede(caminho):
     with ZipFile(caminho) as arquivo:
         with TextIOWrapper(arquivo.open("git_web_ml/musae_git_target.csv"), encoding="utf-8-sig", newline="") as origem:
@@ -75,6 +76,7 @@ def medir_ils(vertices, arestas, iteracoes, fracao, semente, etapa, k_local):
     }, cores, resultado["melhorias"]
 
 
+# Extrapole o tempo do piloto com margem antes de escolher o orçamento da ILS.
 def escolher_orcamento(tempo_piloto):
     estimativas = {
         n: MARGEM * tempo_piloto * n / PILOTO_ITERACOES for n in ORCAMENTOS

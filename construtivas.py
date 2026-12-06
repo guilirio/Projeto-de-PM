@@ -23,6 +23,7 @@ def dsatur(vertices, arestas):
     cores = {}
     while fila:
         saturacao, grau, v = heapq.heappop(fila)
+        # A fila guarda prioridades antigas. Ignore registros que já ficaram desatualizados.
         if v in cores or (saturacao, grau) != (-len(proibidas[v]), -grau_restante[v]):
             continue
         cor = 1
@@ -59,6 +60,7 @@ def main():
         ref = args.bateria / "resultados" / entrada.stem / "resultado.json"
         exato = json.loads(ref.read_text(encoding="utf-8"))
         sha256 = hashlib.sha256(entrada.read_bytes()).hexdigest()
+        # A comparação só vale se o método exato usou os mesmos bytes da instância.
         if sha256 != exato["sha256_instancia"]:
             raise ValueError(f"A entrada de {entrada.stem} difere da usada pelo solver.")
         vertices, arestas = ler_instancia(entrada)

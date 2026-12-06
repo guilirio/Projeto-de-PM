@@ -25,6 +25,7 @@ def aplicar_alteracoes(arestas, operacao, alteracoes):
     raise ValueError(f"Operação desconhecida: {operacao}")
 
 
+# As proporções menores usam prefixos da amostra maior para a mesma semente.
 def gerar_cenarios(vertices, arestas, plano):
     base = set(arestas)
     niveis = sorted(plano["percentuais_do_total_de_arestas"])
@@ -45,6 +46,7 @@ def gerar_cenarios(vertices, arestas, plano):
                 )
 
 
+# Recolora os vértices selecionados nos conflitos e preserve as demais atribuições.
 def reparar(vertices, arestas, original):
     bloqueados = [max(u, v) for u, v in arestas if original[u] == original[v]]
     if not bloqueados:
@@ -112,6 +114,7 @@ def custo_atribuicao(custos):
     return sum(custos[linha_da_coluna[j] - 1][j - 1] for j in range(1, n + 1))
 
 
+# O alinhamento ótimo evita contar uma troca de nomes de cores como recoloração.
 def recoloridos(original, nova):
     sobreposicao = Counter((original[v], nova[v]) for v in original)
     rotulos_a = sorted(set(original.values()))

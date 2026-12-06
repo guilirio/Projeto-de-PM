@@ -12,6 +12,7 @@ from construtivas import dsatur, validar
 
 def eliminar_classe(cores, membros, paleta, vizinhos):
     """Encontra um destino para cada membro antes de alterar a coloração."""
+    # Os membros da classe não são adjacentes entre si e podem receber destinos independentemente.
     destinos = {}
     for vertice in membros:
         proibidas = {cores[vizinho] for vizinho in vizinhos[vertice]}
@@ -41,6 +42,7 @@ def busca_local(vertices, arestas, coloracao_inicial):
             paleta = [outra for outra in sorted(classes) if outra != cor]
             destinos = eliminar_classe(cores, classes[cor], paleta, vizinhos)
             if destinos is not None:
+                # Aplique a mudança em bloco e recalcule as classes antes da próxima tentativa.
                 cores.update(destinos)
                 eliminacoes.append({"cor_eliminada": cor, "vertices_movidos": len(destinos)})
                 break

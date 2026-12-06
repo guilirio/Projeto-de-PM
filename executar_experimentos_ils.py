@@ -132,6 +132,7 @@ def main():
         })
         print(placar[-1], flush=True)
 
+    # O piloto prioriza a qualidade. Em caso de empate, escolhe o menor orçamento.
     escolhido = min(placar, key=lambda linha: (linha["soma_cores"], linha["iteracoes"]))
     iteracoes = escolhido["iteracoes"]
     gravar_csv(args.saida / "ils_piloto.csv", piloto)
@@ -149,6 +150,7 @@ def main():
                 rodada.append(linha)
                 arquivo.write(json.dumps(evidencia, ensure_ascii=False, separators=(",", ":")) + "\n")
             linhas.extend(rodada)
+            # Agregue as sementes sem descartar as execuções individuais gravadas no JSONL.
             cores = [linha["cores_ils"] for linha in rodada]
             base = rodada[0]
             resumo.append({

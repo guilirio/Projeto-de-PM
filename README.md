@@ -150,11 +150,48 @@ python -m pip install -r requirements.txt
 - `coloracao.py` resolve uma instância por PLI e `executar_lote.py` roda uma pasta sequencialmente.
 - `construtivas.py`, `busca_local.py` e `ils.py` implementam os métodos da fase 3.
 - `executar_experimentos_ils.py` repete o piloto e a bateria da ILS.
+- `executar_trabalho.py` oferece um teste rápido e executa as baterias das fases 2 a 4.
 - `resultados/fase3/` reúne as medições, o protocolo experimental e a comparação por instância.
 - `documents/fase4/` reúne o protocolo e a análise da fase 4. Os dados e as evidências estão em `resultados/fase4/`.
 - [Relatório consolidado](documents/Projeto-de-PM-Relat%C3%B3rio.pdf) contém as fases 0 a 4. A fase 4 começa na página numerada **17** e as Referências estão na **22**.
 
 ## 8. Como reproduzir
+
+### Execução pelo script
+
+No PowerShell, na raiz do projeto, crie um ambiente virtual com Python 3.12 e instale as dependências. Execute o teste rápido para confirmar que o solver e a ILS funcionam.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe executar_trabalho.py teste
+```
+
+O teste usa um triângulo e deve obter três cores tanto na PLI quanto na ILS. Para rodar as baterias das fases 2 a 4:
+
+```powershell
+.\.venv\Scripts\python.exe executar_trabalho.py completo
+```
+
+A execução completa pode levar vários minutos. Ela roda uma nova bateria da PLI na pasta `fase2/` e usa a referência exata publicada, extraída em `referencia/`, para as comparações das fases 3 e 4. A rede completa recebe a fração da calibração recém-gerada e estima seu próprio orçamento de iterações com um piloto.
+
+O modo completo baixa a base SNAP. Se você já tiver o ZIP da base, passe o caminho com `--base` para executar com o arquivo local.
+
+```powershell
+.\.venv\Scripts\python.exe executar_trabalho.py completo --base "C:\dados\git_web_ml.zip"
+```
+
+Por padrão, o script cria uma pasta nova em `minhas_execucoes/` e mostra seu caminho no terminal. Use `--saida "caminho"` para informar uma pasta que ainda não existe. Se uma etapa falhar, a execução para e os arquivos já produzidos ficam nessa pasta.
+
+| Resultado | Arquivo ou pasta dentro da execução |
+| --- | --- |
+| Teste do triângulo | `triangulo_pli/resultado.json` e `triangulo_ils.json` |
+| PLI em lote | `fase2/resumo.csv` e os arquivos do solver por instância em `fase2/` |
+| Construtivas, busca local e ILS | `fase3/`, incluindo `experimentos_ils/` |
+| Calibração e rede completa | `fase4/ils/decisao.json` e `fase4/rede_completa/execucoes.csv` |
+| Incerteza e validação exata | `fase4/incerteza/comparacao.csv` e `fase4/validacao_exata/comparacao_exata.csv` |
+
+### Execução por etapa
 
 Use os JSONs versionados em `instancias/`. Cada execução do solver gera `modelo.lp`, `solver.log` e `resultado.json`. O lote também gera `resumo.csv`.
 

@@ -20,6 +20,7 @@ def perturbar(cores, vertices, vizinhos, quantidade, rng):
     candidata = cores.copy()
     paleta = sorted(set(cores.values()))
     for vertice in rng.sample(vertices, quantidade):
+        # Consulte o estado da candidata, que já inclui as recolorações feitas nesta rodada.
         proibidas = {candidata[vizinho] for vizinho in vizinhos[vertice]}
         opcoes = [
             cor for cor in paleta
@@ -50,6 +51,7 @@ def busca_local_iterada(vertices, arestas, iteracoes, fracao, semente):
 
     for passo in range(1, iteracoes + 1):
         candidata = perturbar(atual, vertices, vizinhos, quantidade, rng)
+        # Sem perturbação efetiva, a busca local já esgotou os movimentos disponíveis.
         if candidata == atual:
             continue
         candidata, _ = busca_local(vertices, arestas, candidata)
