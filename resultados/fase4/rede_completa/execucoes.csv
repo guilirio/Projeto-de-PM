@@ -1,0 +1,8 @@
+﻿metodo,etapa,semente,iteracoes,fracao,cores,tempo_s
+gulosa_por_grau,avaliacao,,,,25,0.26044769999998607
+DSATUR,avaliacao,,,,25,1.0348014000001058
+DSATUR_busca_local,avaliacao,,,,25,1.2395834999997533
+ILS,piloto,101,20,0.2,25,4.395489400000315
+ILS,avaliacao,1,100,0.2,25,16.29232779999984
+ILS,avaliacao,2,100,0.2,25,16.294031800000084
+ILS,avaliacao,3,100,0.2,25,16.198471300000165

@@ -1,0 +1,34 @@
+{
+  "fonte": "https://snap.stanford.edu/data/git_web_ml.zip",
+  "sha256_base_zip": "56c0c1c2c460dc4c7bf89357b1fec020f45e2ecebab81d131d073b10e28ec031",
+  "vertices": 37700,
+  "arestas": 289003,
+  "python": "3.12.16",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "processador": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+  "calibracao_subgrafos": {
+    "iteracoes": 500,
+    "fracao": 0.2
+  },
+  "orcamento_ils": {
+    "iteracoes_piloto": 20,
+    "semente_piloto": 101,
+    "alvo_s_por_semente": 30,
+    "margem_da_estimativa": 1.25,
+    "estimativas_s": {
+      "20": 5.494361750000394,
+      "50": 13.735904375000985,
+      "100": 27.47180875000197,
+      "200": 54.94361750000394,
+      "500": 137.35904375000985
+    },
+    "iteracoes_escolhidas": 100,
+    "sementes_avaliacao": [
+      1,
+      2,
+      3
+    ],
+    "fracao": 0.2,
+    "avaliacoes_ils_acima_do_alvo": 0
+  }
+}
