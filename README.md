@@ -277,11 +277,11 @@ python -m zipfile -e resultados/fase2/PM_Fase2_Reexecucao_2026-11-20.zip minhas_
 python executar_ils_fase4.py minhas_execucoes/PM_Fase2_Reexecucao_2026-11-20 --saida minhas_execucoes/ils_fase4
 
 curl.exe -fL -o minhas_execucoes/git_web_ml.zip https://snap.stanford.edu/data/git_web_ml.zip
-python executar_rede_completa.py minhas_execucoes/git_web_ml.zip --saida minhas_execucoes/rede_completa
+python executar_rede_completa.py minhas_execucoes/git_web_ml.zip --calibracao minhas_execucoes/ils_fase4/decisao.json --saida minhas_execucoes/rede_completa
 
 python executar_incerteza.py --instancias minhas_execucoes/PM_Fase2_Reexecucao_2026-11-20/entrada/instancias --saida minhas_execucoes/incerteza
 $env:CBCBOX_BUILD = 'generic'
 python executar_pli_cenarios.py --instancias minhas_execucoes/PM_Fase2_Reexecucao_2026-11-20/entrada/instancias --cenarios minhas_execucoes/incerteza/cenarios.jsonl --saida minhas_execucoes/validacao_exata
 ```
 
-Use uma pasta de saída nova para reexecutar cada etapa. A validação exata usa os mesmos cenários que a comparação heurística. Os tempos medidos em outra máquina podem alterar a decisão entre configurações empatadas em número de cores.
+Use uma pasta de saída nova para reexecutar cada etapa. O comando da rede completa usa a calibração recém-gerada. Ao omitir `--calibracao`, o programa usa a decisão arquivada com os resultados publicados. A validação exata usa os mesmos cenários que a comparação heurística. Os tempos medidos em outra máquina podem alterar a decisão entre configurações empatadas em número de cores.

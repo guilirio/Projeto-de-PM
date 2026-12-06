@@ -4,7 +4,7 @@
 
 A mesma formulação da Fase 2 foi executada em 24 cenários de 25 ou 50 vértices. Cada grafo foi reconstruído a partir das alterações registradas no Bloco 5. Foram usados PuLP 4.2.0 e CBC da variante genérica de `cbcbox` 2.929. O log identifica o solver como *Devel (unstable)*, compilado em 23 de março de 2026. O limite foi de 30 segundos por cenário.
 
-O CBC certificou o ótimo em todos os casos, com limite inferior e superior iguais. Uma busca exata independente confirmou a impossibilidade de colorir cada grafo com uma cor a menos. As 24 colorações da PLI e as 48 soluções heurísticas correspondentes foram verificadas aresta por aresta.
+O CBC certificou o ótimo em todos os casos, com limite inferior e superior iguais. Os modelos, resultados e logs do CBC estão reunidos no [pacote de evidências](../../resultados/fase4/validacao_exata/evidencias.zip). As 24 colorações da PLI e as 48 soluções heurísticas correspondentes foram verificadas aresta por aresta.
 
 | Operação | Cenários certificados | Ótimos do reparo | Ótimos do DSATUR do zero | Excesso médio do reparo (cores) |
 | --- | ---: | ---: | ---: | ---: |

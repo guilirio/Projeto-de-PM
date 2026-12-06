@@ -5,11 +5,13 @@ Exemplo: python coloracao.py instancias/triangulo.json --tempo 30 --saida result
 O proprio PuLP escolhe o solver; a chamada e modelo.solve(), sem argumento.
 """
 import argparse
+from contextlib import chdir
 import json
 import math
 import re
 import hashlib
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from time import perf_counter
 
 import pulp as pl
@@ -103,9 +105,9 @@ def configurar_padrao(tempo, pasta):
         raise RuntimeError('Sem solver padrao disponivel. Instale: pip install "pulp[cbc]==4.2.0"')
     padrao.timeLimit = tempo
     padrao.msg = False
-    padrao.optionsDict["logPath"] = str(pasta / "solver.log")
+    padrao.optionsDict["logPath"] = str(pasta.resolve() / "solver.log")
     if hasattr(padrao, "tmpDir"):
-        padrao.tmpDir = str(pasta.resolve())
+        padrao.tmpDir = "."
 
 
 def verificar_solucao(vertices, arestas, K, x, y):
@@ -160,9 +162,12 @@ def main():
     log = args.saida / "solver.log"
     log.unlink(missing_ok=True)
     configurar_padrao(args.tempo, args.saida)
-    inicio = perf_counter()
-    stats = modelo.solve()  # O PuLP usa o solver padrao automaticamente.
-    tempo_resolucao = perf_counter() - inicio
+    # O CBC separa seus argumentos por espacos. Execute em uma pasta
+    # temporaria e passe apenas caminhos relativos para os arquivos do solver.
+    with TemporaryDirectory(prefix="coloracao_") as temporario, chdir(temporario):
+        inicio = perf_counter()
+        stats = modelo.solve()  # O PuLP usa o solver padrao automaticamente.
+        tempo_resolucao = perf_counter() - inicio
 
     coloracao = None
     objetivo = None
