@@ -153,7 +153,7 @@ python -m pip install -r requirements.txt
 - `executar_trabalho.py` oferece um teste rápido e executa as baterias das fases 2 a 4.
 - `resultados/fase3/` reúne as medições, o protocolo experimental e a comparação por instância.
 - `documents/fase4/` reúne o protocolo e a análise da fase 4. Os dados e as evidências estão em `resultados/fase4/`.
-- [Relatório consolidado](documents/Projeto-de-PM-Relat%C3%B3rio.pdf) contém as fases 0 a 4. A fase 4 começa na página numerada **17** e as Referências estão na **22**.
+- [Relatório consolidado](documents/Projeto-de-PM-Relat%C3%B3rio.pdf) contém as fases 0 a 4. A fase 4 começa na página **9** e as referências estão na **14**.
 
 ## 8. Como reproduzir
 

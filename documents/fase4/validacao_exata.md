@@ -34,7 +34,7 @@ Nos quatro subgrafos, a PLI encerrou por limite de tempo sem solução inteira. 
 
 ## Gráfico de qualidade × tempo
 
-A Figura 1, na página numerada 14 do [relatório](../Projeto-de-PM-Relat%C3%B3rio.pdf), foi conferida contra os resultados da Fase 3. Seu recorte são os 25 subgrafos originais com ótimo certificado. O eixo horizontal usa o tempo mediano em milissegundos, em escala logarítmica. O vertical mostra o excesso médio de cores em relação ao ótimo de cada subgrafo. A comparação usa a mediana das cinco sementes da ILS em cada caso. Esse gráfico documenta a comparação de heurística e exato nos grafos originais. A tabela desta validação quantifica a qualidade nos grafos alterados.
+A Figura 1, na página 8 do [relatório](../Projeto-de-PM-Relat%C3%B3rio.pdf), foi conferida contra os resultados da Fase 3. Seu recorte são os 25 subgrafos originais com ótimo certificado. O eixo horizontal usa o tempo mediano em milissegundos, em escala logarítmica. O vertical mostra o excesso médio de cores em relação ao ótimo de cada subgrafo. A comparação usa a mediana das cinco sementes da ILS em cada caso. Esse gráfico documenta a comparação de heurística e exato nos grafos originais. A tabela desta validação quantifica a qualidade nos grafos alterados.
 
 ## Interpretação
 
